@@ -7,7 +7,6 @@
 
 #include <iostream>
 
-#include "Manager.h"
 #include "Component.h"
 
 using Vector2f = Vector2<float>;
@@ -51,7 +50,7 @@ public:
 	template<typename C>
 	C* GetComponent();
 
-private:
+public:
 
 	void Init();
 	void Update(float dt);
@@ -60,7 +59,7 @@ private:
 	void AddComponentToList(IComponent<Entity>* component);
 
 	friend class Engine;
-	friend class Manager<Entity>;
+	//friend class Manager<Entity>;
 };
 
 
