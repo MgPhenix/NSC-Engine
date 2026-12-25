@@ -2,7 +2,7 @@
 #include "RenderSystem.h"
 #include "Window.h"
 #include "Entity.h"
-
+#include "Manager.h"
 
 class Engine
 {
@@ -11,21 +11,20 @@ private:
 	RenderSystem m_render;
 	Window		 m_window;
 
-
 	bool m_running = true;
+
+	float m_totalTime = 0.f;
+	float m_deltaTime = 0.f;
+	float m_fixedDT = 0.f;
 
 private:
 
-	std::vector<Entity*> m_entitiesToDestroy;
-	std::vector<Entity*> m_entitiesToAdd;
-	std::vector<Entity*> m_entities;
+	Manager<Entity> m_entity_manager;
 
 public:
 
 	void Init(const char* title, int width, int height);
 	void Update();
-
-	void AddEntity(Entity* entity);
 
 	template<typename E, typename... Args>
 	void CreateEntity(Args&&... args);
@@ -38,9 +37,7 @@ inline void Engine::CreateEntity(Args && ...args)
 {
 	static_assert(std::is_base_of_v<Entity, E>, "E must be derived from entity");
 
-	E* entity = new E(args...);
+	E* entity = m_entity_manager.Create(args);
 
 	static_cast<Entity*>(entity)->Init();
-
-	AddEntity(entity);
 }

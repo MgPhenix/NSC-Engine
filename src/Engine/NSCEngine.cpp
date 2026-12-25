@@ -15,7 +15,11 @@ void Engine::Update()
 		SDL_Event event;
 		while (SDL_PollEvent(&event))
 		{
-
+			for (int i = 0; i < m_entity_manager.m_count; i++)
+				m_entity_manager[i]->OnEvent(event);
 		}
+
+		m_entity_manager.Update(m_deltaTime);
+
 	}
 }

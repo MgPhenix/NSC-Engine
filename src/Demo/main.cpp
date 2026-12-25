@@ -12,11 +12,11 @@ int main()
 {
     Entity e;
     e.AddComponent<BaseComponent>();
+    
+    BaseComponent* comp = e.GetComponent<BaseComponent>();
 
-   auto comp = e.GetComponent<BaseComponent>();
-
-    if (comp)
-        std::cout << "yahou";
+   if (comp)
+       comp->Update(&e);
     else
         std::cout << "mama mia";
 
