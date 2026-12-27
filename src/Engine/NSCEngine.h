@@ -25,19 +25,22 @@ public:
 
 	void Init(const char* title, int width, int height);
 	void Update();
+	void Render();
 
 	template<typename E, typename... Args>
-	void CreateEntity(Args&&... args);
+	E* CreateEntity(Args&&... args);
 
 };
 
 
 template<typename E, typename ...Args>
-inline void Engine::CreateEntity(Args && ...args)
+inline E* Engine::CreateEntity(Args && ...args)
 {
 	static_assert(std::is_base_of_v<Entity, E>, "E must be derived from entity");
 
-	E* entity = m_entity_manager.Create(args);
+	E* entity = m_entity_manager.Create(args...);
 
 	static_cast<Entity*>(entity)->Init();
+
+	return entity;
 }

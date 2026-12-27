@@ -9,13 +9,11 @@
 
 #include "Component.h"
 
-using Vector2f = Vector2<float>;
 
 class Entity : public ITagSerializer
 {
 private:
 
-	Vector2f m_position;
 
 	std::vector<IComponent<Entity>*> m_components;
 
@@ -23,6 +21,7 @@ private:
 
 public:
 
+	Vector2f m_position; // TODO : To move in private
 	bool dead = false;
 
 private:

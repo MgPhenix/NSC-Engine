@@ -232,19 +232,19 @@ Shape::Shape(std::vector<Vector3f> posList, FColor color, std::vector<Uint16> in
 	InitBuffers(vertices, indices);
 }
 
-DrawData Shape::GetDrawData()
+DrawData Shape::GetDrawData() const
 {
 	DrawData data;
-	data.index_buffer = mp_index_buffer;
+	data.index_buffer  = mp_index_buffer;
 	data.vertex_buffer = mp_vertex_buffer;
-	data.num_indices = m_num_indices;
-	data.num_vertices = m_num_vertices;
-	data.texture = mp_texture;
+	data.num_indices   = m_num_indices;
+	data.num_vertices  = m_num_vertices;
+	data.texture       = mp_texture;
 
 	return data;
 }
 
-Shape::Shapes Shape::GetShape()
+Shape::Shapes Shape::GetShape() const
 {
 	return m_type;
 }
@@ -310,12 +310,12 @@ void Triangle::ResizePercent(float percentW, float percentH)
 	Resize(m_width * percentW, m_height * percentH);
 }
 
-float Triangle::GetWidth()
+float Triangle::GetWidth() const
 {
 	return m_width;
 }
 
-float Triangle::GetHeight()
+float Triangle::GetHeight() const
 {
 	return m_height;
 }
@@ -370,12 +370,12 @@ void Rectangle::ResizePercent(float percentW, float percentH)
 	Resize(m_width * percentW, m_height * percentH);
 }
 
-float Rectangle::GetWidth()
+float Rectangle::GetWidth() const
 {
 	return m_width;
 }
 
-float Rectangle::GetHeight()
+float Rectangle::GetHeight() const
 {
 	return m_height;
 }
@@ -458,7 +458,7 @@ void Circle::ResizePercent(float percent)
 	Resize(m_radius * percent);
 }
 
-float Circle::GetRadius()
+float Circle::GetRadius() const
 {
 	return m_radius;
 }

@@ -164,3 +164,6 @@ public:
 		return x * other.x + y + other.y;
 	}
 };
+
+using Vector2f = Vector2<float>;
+using Vector2i = Vector2<int>;

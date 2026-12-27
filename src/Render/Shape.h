@@ -2,6 +2,7 @@
 #include "Color.h"
 #include "Vertice.h"
 #include <vector>
+#include <ToolsBox/Vector2.h>
 
 struct SDL_GPUBuffer;
 struct SDL_GPUTexture;
@@ -11,12 +12,12 @@ typedef unsigned short Uint16;
 struct DrawData
 {
 	SDL_GPUBuffer* vertex_buffer = nullptr;
-	SDL_GPUBuffer* index_buffer = nullptr;
+	SDL_GPUBuffer* index_buffer  = nullptr;
 
 	SDL_GPUTexture* texture = nullptr;
 
 	int num_vertices = 0;
-	int num_indices = 0;
+	int num_indices  = 0;
 };
 
 
@@ -82,8 +83,8 @@ public:
 	Shape(std::vector<Vector3f> posList, UColor color, std::vector<Uint16> indices);
 	Shape(std::vector<Vector3f> posList, FColor color, std::vector<Uint16> indices);
 
-	DrawData GetDrawData();
-	Shapes	 GetShape();
+	DrawData GetDrawData() const;
+	Shapes	 GetShape()	   const;
 
 	virtual void Resize		  (float newSizeW, float newSizeH);
 	virtual void ResizePercent(float percentW = 1.f, float percentH = 1.f);
@@ -105,8 +106,8 @@ public:
 	void Resize		  (float newSizeW, float newSizeH) override;
 	void ResizePercent(float percentW = 1.f, float percentH = 1.f) override;
 
-	float GetWidth();
-	float GetHeight();
+	float GetWidth()  const;
+	float GetHeight() const;
 };
 
 class Rectangle : public Shape
@@ -124,8 +125,8 @@ public:
 	void Resize		  (float newSizeW, float newSizeH) override;
 	void ResizePercent(float percentW = 1.f, float percentH = 1.f) override;
 
-	float GetWidth();
-	float GetHeight();
+	float GetWidth()  const;
+	float GetHeight() const;
 };
 
 class Circle : public Shape
@@ -143,5 +144,11 @@ public:
 	void Resize		  (float radius);
 	void ResizePercent(float percent = 1.f);
 
-	float GetRadius();
+	float GetRadius() const;
+};
+
+struct Drawable
+{
+	Shape*   p_shape  = nullptr;
+	Vector2f position = { 0.f, 0.f };
 };

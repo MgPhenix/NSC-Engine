@@ -15,7 +15,7 @@ namespace
 {
 	Mat4x4f projection = Ortho(0.0f, 800.f, 800.f, 0.0f, -1.0f, 1.f);
 
-	bool AcquireCmdAndRenderPass(Window* window, SDL_GPUCommandBuffer** cmd, SDL_GPURenderPass** render_pass, FColor color = FColor{ 0.1f, 0.1f, 0.15f, 1.0f })
+	bool AcquireCmdAndRenderPass(Window* window, SDL_GPUCommandBuffer** cmd, SDL_GPURenderPass** render_pass, FColor color)
 	{
 		SDL_GPUDevice* device = GPU::GetInstance().GetDevice();
 
@@ -216,30 +216,30 @@ void RenderSystem::InitRenderSystem(Window* window)
 	m_pixel_color_shader.Destroy(device);
 }
 
-void RenderSystem::Draw(Window* window, const std::vector<Shape*>& shapes)
+void RenderSystem::Draw(Window* window, const std::vector<Drawable>& drawable_objects, FColor clear_color)
 {
-	SDL_GPUCommandBuffer* cmd = nullptr;
-	SDL_GPURenderPass* render_pass = nullptr;
+	SDL_GPUCommandBuffer* cmd		  = nullptr;
+	SDL_GPURenderPass*    render_pass = nullptr;
 
-	AcquireCmdAndRenderPass(window, &cmd, &render_pass);
+	AcquireCmdAndRenderPass(window, &cmd, &render_pass, clear_color);
 
-	for (Shape* shape : shapes)
-		RenderShape(cmd, render_pass, shape, 400.f, 400.f);
+	for (const Drawable& obj : drawable_objects)
+		RenderShape(cmd, render_pass, obj.p_shape, obj.position.x, obj.position.y);
 	
 
 	SDL_EndGPURenderPass(render_pass);
 	SDL_SubmitGPUCommandBuffer(cmd);
 }
 
-void RenderSystem::Draw(Window* window, RenderFrame* renderer, const std::vector<Shape*>& shapes)
+void RenderSystem::Draw(Window* window, RenderFrame* renderer, const std::vector<Drawable>& drawable_objects)
 {
-	for (Shape* shape : shapes)
-		RenderShape(renderer->cmd, renderer->render_pass, shape, 400.f, 400.f);
+	for (const Drawable& obj : drawable_objects)
+		RenderShape(renderer->cmd, renderer->render_pass, obj.p_shape, obj.position.x, obj.position.y);
 }
 
-void RenderSystem::Draw(Window* window, RenderFrame* renderer, Shape* shape)
+void RenderSystem::Draw(Window* window, RenderFrame* renderer, Drawable& drawable_object)
 {
-	RenderShape(renderer->cmd, renderer->render_pass, shape, 400.f, 400.f);
+	RenderShape(renderer->cmd, renderer->render_pass, drawable_object.p_shape, drawable_object.position.x, drawable_object.position.y);
 }
 
 RenderSystem* CreateRenderSystem(Window* window)
@@ -252,9 +252,9 @@ RenderSystem* CreateRenderSystem(Window* window)
 
 #pragma region RenderFrame
 
-void RenderFrame::InitFrame(Window* window)
+void RenderFrame::InitFrame(Window* window, FColor& clearColor)
 {
-	if (AcquireCmdAndRenderPass(window, &cmd, &render_pass))
+	if (AcquireCmdAndRenderPass(window, &cmd, &render_pass, clearColor))
 		can_be_use = true;
 	else
 		can_be_use = false;
@@ -266,14 +266,14 @@ void RenderFrame::EndRenderPassAndSubmitCommand()
 	SDL_SubmitGPUCommandBuffer(cmd);
 
 	render_pass = NULL;
-	cmd = NULL;
-	can_be_use = false;
+	cmd			= NULL;
+	can_be_use  = false;
 }
 
-RenderFrame* NewFrame(Window* window)
+RenderFrame* NewFrame(Window* window, FColor clear_color)
 {
 	RenderFrame* renderer = new RenderFrame();
-	renderer->InitFrame(window);
+	renderer->InitFrame(window, clear_color);
 	return renderer;
 }
 

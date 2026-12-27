@@ -2,11 +2,11 @@
 #include "Pipeline.h"
 #include "Shader.h"
 #include "Sampler.h"
+#include "Color.h"
+#include "Shape.h"
 #include <vector>
 
-
 class Window;
-class Shape;
 struct SDL_GPUCommandBuffer;
 struct SDL_GPURenderPass;
 
@@ -21,7 +21,7 @@ struct RenderFrame
 	RenderFrame() = default;
 	~RenderFrame() = default;
 
-	void InitFrame(Window* window);
+	void InitFrame(Window* window, FColor& clearColor);
 	void EndRenderPassAndSubmitCommand();
 };
 
@@ -55,14 +55,14 @@ public:
 
 	void InitRenderSystem(Window* window);
 
-	void Draw(Window* window, const std::vector<Shape*>& shapes);
-	void Draw(Window* window, RenderFrame* renderer, const std::vector<Shape*>& shapes);
-	void Draw(Window* window, RenderFrame* renderer, Shape* shape);
+	void Draw(Window* window, const std::vector<Drawable>& shapes, FColor clear_color = FColor{ 0.1f, 0.1f, 0.15f, 1.0f });
+	void Draw(Window* window, RenderFrame* renderer, const std::vector<Drawable>& drawable_objects);
+	void Draw(Window* window, RenderFrame* renderer, Drawable& drawable_object);
 };
 
 
 RenderSystem* CreateRenderSystem(Window* window);
 
-RenderFrame* NewFrame(Window* window);
+RenderFrame* NewFrame(Window* window, FColor clear_color = FColor{ 0.1f, 0.1f, 0.15f, 1.0f });
 
 void EndAndSubmit(RenderFrame* renderer);
