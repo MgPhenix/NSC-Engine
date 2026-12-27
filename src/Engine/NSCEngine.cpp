@@ -34,6 +34,8 @@ void Engine::Update()
 		// Purge
 		m_entity_manager.Purge();
 	}
+
+	Quit();
 }
 
 void Engine::Render()
@@ -50,4 +52,11 @@ void Engine::Render()
 	m_render.Draw(&m_window, renderer, drawable_objects);
 
 	EndAndSubmit(renderer);
+}
+
+void Engine::Quit()
+{
+	m_entity_manager.Clear();
+	m_render.Destroy();
+	m_window.Destroy();
 }

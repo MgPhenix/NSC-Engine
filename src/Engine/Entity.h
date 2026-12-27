@@ -44,7 +44,7 @@ public:
 	void Release();
 
 	template<typename C, typename... Args>
-	void AddComponent(Args&&... args);
+	C* AddComponent(Args&&... args);
 
 	template<typename C>
 	C* GetComponent();
@@ -63,7 +63,7 @@ public:
 
 
 template<typename C, typename... Args>
-inline void Entity::AddComponent(Args&&... args)
+inline C* Entity::AddComponent(Args&&... args)
 {
 	static_assert(std::is_base_of_v<IComponent<Entity>, C>, "C must be derived from IComponent");
 
@@ -76,6 +76,8 @@ inline void Entity::AddComponent(Args&&... args)
 	C* comp = new C(args...);
 
 	AddComponentToList(comp);
+
+	return comp;
 }
 
 template<typename C>

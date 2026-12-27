@@ -15,7 +15,7 @@ private:
 
 	float m_totalTime = 0.f;
 	float m_deltaTime = 0.f;
-	float m_fixedDT = 0.f;
+	float m_fixedDT   = 0.f;
 
 private:
 
@@ -26,6 +26,7 @@ public:
 	void Init(const char* title, int width, int height);
 	void Update();
 	void Render();
+	void Quit();
 
 	template<typename E, typename... Args>
 	E* CreateEntity(Args&&... args);
