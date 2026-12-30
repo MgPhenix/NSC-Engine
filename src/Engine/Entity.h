@@ -31,7 +31,7 @@ private:
 public:
 
 	Entity()  = default;
-	~Entity() = default;
+	~Entity();
 
 	virtual void OnInit()	 {};
 	virtual void OnUpdate()  {};

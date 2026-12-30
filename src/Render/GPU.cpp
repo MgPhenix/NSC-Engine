@@ -12,6 +12,9 @@ GPU::GPU(SDL_Window* window, SDL_GPUShaderFormat format_flags, bool debug_mode, 
 
 GPU::~GPU()
 {
+	if (mp_device == NULL)
+		return;
+
 	SDL_DestroyGPUDevice(mp_device);
 }
 
@@ -42,4 +45,6 @@ void GPU::Destroy(SDL_Window* window)
 {
 	SDL_ReleaseWindowFromGPUDevice(mp_device, window);
 	SDL_DestroyGPUDevice(mp_device);
+
+	mp_device = NULL;
 }

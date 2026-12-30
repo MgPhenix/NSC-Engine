@@ -1,6 +1,7 @@
 #include "NSCEngine.h"
 #include <SDL3/SDL.h>
 #include "Component.h"
+#include "GPU.h"
 
 void Engine::Init(const char* title, int width, int height)
 {
@@ -58,5 +59,6 @@ void Engine::Quit()
 {
 	m_entity_manager.Clear();
 	m_render.Destroy();
+	GPU::GetInstance().Destroy(m_window.GetWindow());
 	m_window.Destroy();
 }

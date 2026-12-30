@@ -72,9 +72,12 @@ protected:
 
 	void ReUploadVertexBuffer(std::vector<Vertice> vertices, size_t vertices_size);
 
-	Shape() = default;
 
 public:
+
+	Shape() = default;
+
+	~Shape();
 
 	void SetTexture(const char* path, bool is_pixel_art = false);
 	bool HasTexture();

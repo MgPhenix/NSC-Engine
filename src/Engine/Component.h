@@ -22,6 +22,8 @@ struct RenderComponent : public IComponent<Entity>
 {
 	Shape* p_shape = nullptr;
 
+	~RenderComponent();
+
 	RenderComponent(Shape* shape) :
 		p_shape(shape)
 	{ };

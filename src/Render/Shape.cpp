@@ -263,6 +263,17 @@ void Shape::ResizePercent(float percentW, float percentH)
 	std::cout << "You can't\n\nGood Luck" << std::endl;
 }
 
+Shape::~Shape()
+{
+	SDL_ReleaseGPUBuffer(GPU::GetInstance().GetDevice(), mp_vertex_buffer);
+	SDL_ReleaseGPUBuffer(GPU::GetInstance().GetDevice(), mp_index_buffer);
+
+	if (m_has_texture == false)
+		return;
+
+	SDL_ReleaseGPUTexture(GPU::GetInstance().GetDevice(), mp_texture);
+}
+
 #pragma endregion
 
 #pragma region Triangle

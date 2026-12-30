@@ -1,5 +1,12 @@
 #include "Entity.h"
 
+Entity::~Entity()
+{
+	for (Component* component : m_components)
+		delete component;
+	m_components.clear();
+}
+
 void Entity::Init()
 {
 	OnInit();

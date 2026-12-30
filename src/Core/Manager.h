@@ -66,21 +66,35 @@ public:
 	{
 		// Born 
 
-		for (int i = 0; i < m_born_count; i++)
+		for (auto it = m_born_list.begin(); it != m_born_list.end();)
 		{
-			T* p = m_born_list[i];
+			T* p = (*it);
 			if (p->dead)
+			{
+				++it;
 				continue;
+			}
 
 			m_list.push_back(p);
-
-			//if (m_count < m_list)
-			//	m_list[m_count] = p;
-			//else
-			//	m_list.push_back(p);
-
+			it = m_born_list.erase(it);
 			m_count++;
 		}
+
+		//for (int i = 0; i < m_born_count; i++)
+		//{
+		//	T* p = m_born_list[i];
+		//	if (p->dead)
+		//		continue;
+
+		//	m_list.push_back(p);
+
+		//	//if (m_count < m_list)
+		//	//	m_list[m_count] = p;
+		//	//else
+		//	//	m_list.push_back(p);
+
+		//	m_count++;
+		//}
 		m_born_count = 0;
 
 		// Dead
